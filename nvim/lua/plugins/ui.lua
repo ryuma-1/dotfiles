@@ -400,11 +400,14 @@ return {
                 { '<leader>g', group = 'git' },
                 { '<leader>gh', group = 'hunks' },
                 -- <leader>m は filetype 固有 (グループ名は after/ftplugin/*.lua でバッファごとに登録)
+                { '<leader>p', group = 'paste', mode = { 'n', 'x' } },
+                { '<leader>P', group = 'paste before', mode = { 'n', 'x' } },
                 { '<leader>q', group = 'quit' },
                 { '<leader>s', group = 'search' },
                 { '<leader>t', group = 'terminal' },
                 { '<leader>u', group = 'ui' },
                 { '<leader>x', group = 'diagnostics/quickfix' },
+                { '<leader>y', group = 'yank', mode = 'x' },
                 -- Every <C-w> key also works after <leader>w, as in LazyVim
                 { '<leader>w', group = 'windows', proxy = '<c-w>' },
             },

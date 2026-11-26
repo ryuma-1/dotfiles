@@ -14,6 +14,8 @@ vim.keymap.set('n', '<S-CR>', 'O', { silent = true })
 -- Visual mode ペースト
 vim.keymap.set('v', 'p', 'P', { silent = true })
 vim.keymap.set('v', 'P', 'p', { silent = true })
+-- <leader>yc: 選択範囲をシステムクリップボードへヤンク
+vim.keymap.set('x', '<leader>yc', '"+y', { silent = true, desc = 'Yank to clipboard' })
 
 -- インサート / コマンドモードでのカーソル移動・削除
 vim.keymap.set('i', '<C-h>', '<Left>', { silent = true })
