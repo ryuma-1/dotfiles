@@ -213,17 +213,38 @@ return {
             require('config.colors').apply_code_bg()
         end,
     },
-    -- 高機能な文字ジャンプ (f, F, t, T)
+    -- 高機能な文字ジャンプ (f, F, t, T)．英字1文字はローマ字として日本語にもヒットさせる (migemo)
     {
         'smoka7/hop.nvim',
         event = 'VeryLazy',
+        -- clever-f は migemo 辞書を借りるだけ．f/t のマッピングは hop 側で持つ
+        dependencies = { { 'rhysd/clever-f.vim', init = function() vim.g.clever_f_not_overwrites_standard_mappings = 1 end } },
         config = function()
             local hop = require('hop')
             local directions = require('hop.hint').HintDirection
-            vim.keymap.set('', 'f', function() hop.hint_char1({ direction = directions.AFTER_CURSOR, current_line_only = true }) end, { remap = true })
-            vim.keymap.set('', 'F', function() hop.hint_char1({ direction = directions.BEFORE_CURSOR, current_line_only = true }) end, { remap = true })
-            vim.keymap.set('', 't', function() hop.hint_char1({ direction = directions.AFTER_CURSOR, current_line_only = false }) end, { remap = true })
-            vim.keymap.set('', 'T', function() hop.hint_char1({ direction = directions.BEFORE_CURSOR, current_line_only = false }) end, { remap = true })
+            local dict
+            local function jump(direction, current_line_only)
+                local ok, c = pcall(vim.fn.getcharstr)
+                if not ok or c == '\27' then return end
+                local pat = vim.fn.escape(c, '\\/.$^~[]')
+                if c:match('^%l$') then
+                    dict = dict or vim.fn['clever_f#migemo#utf8#load_dict']()
+                    -- clever-f と同じく，辞書の単語マッチを先頭1文字に絞る
+                    pat = dict[c] .. '\\&\\%(' .. c .. '\\|\\A\\)'
+                end
+                local before = vim.api.nvim_win_get_cursor(0)
+                hop.hint_patterns({ direction = direction, current_line_only = current_line_only }, pat)
+                -- hop は operator-pending で終端を 1 バイト右にずらすので，日本語だと文字の途中で切れる．文字末尾の次へ補正
+                local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+                if vim.api.nvim_get_mode().mode == 'no' and direction == directions.AFTER_CURSOR and (row ~= before[1] or col ~= before[2]) then
+                    local line = vim.api.nvim_get_current_line()
+                    if col <= #line then vim.api.nvim_win_set_cursor(0, { row, col + vim.str_utf_end(line, col) }) end
+                end
+            end
+            vim.keymap.set('', 'f', function() jump(directions.AFTER_CURSOR, true) end)
+            vim.keymap.set('', 'F', function() jump(directions.BEFORE_CURSOR, true) end)
+            vim.keymap.set('', 't', function() jump(directions.AFTER_CURSOR, false) end)
+            vim.keymap.set('', 'T', function() jump(directions.BEFORE_CURSOR, false) end)
             hop.setup()
         end,
     },
