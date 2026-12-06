@@ -5,7 +5,13 @@ return {
         event = 'InsertEnter',
         dependencies = { 'hrsh7th/vim-vsnip-integ', 'rafamadriz/friendly-snippets' },
         config = function()
-            vim.g.vsnip_snippet_dir = vim.fn.stdpath('data') .. '/snip'
+            vim.g.vsnip_snippet_dir = vim.fn.stdpath('config') .. '/snippets'
+            -- 日本語文章用スニペット (snippets/ja_writing.json) を markdown/tex で共有する．
+            -- vsnip 既定の typescriptreact 等の設定を消さないよう，取り出して追記する
+            local fts = vim.g.vsnip_filetypes
+            fts.markdown = { 'ja_writing' }
+            fts.tex = { 'ja_writing' }
+            vim.g.vsnip_filetypes = fts
 
             -- Option+l でスニペットの展開 or 前方ジャンプ (VSCode: editor.action.insertSnippet 相当)
             -- <Plug> マッピングの展開には remap = true が必須

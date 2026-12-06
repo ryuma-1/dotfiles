@@ -1,0 +1,147 @@
+{
+  "逆接: しかし": {
+    "prefix": "gyaku_しかし",
+    "body": "しかし，$0",
+    "description": "逆接"
+  },
+  "逆接: ところが": {
+    "prefix": "gyaku_ところが",
+    "body": "ところが，$0",
+    "description": "逆接"
+  },
+  "逆接: 一方で": {
+    "prefix": "gyaku_一方で",
+    "body": "一方で，$0",
+    "description": "逆接"
+  },
+  "逆接: それにもかかわらず": {
+    "prefix": "gyaku_それにもかかわらず",
+    "body": "それにもかかわらず，$0",
+    "description": "逆接"
+  },
+  "順接: したがって": {
+    "prefix": "jun_したがって",
+    "body": "したがって，$0",
+    "description": "順接"
+  },
+  "順接: そのため": {
+    "prefix": "jun_そのため",
+    "body": "そのため，$0",
+    "description": "順接"
+  },
+  "順接: ゆえに": {
+    "prefix": "jun_ゆえに",
+    "body": "ゆえに，$0",
+    "description": "順接"
+  },
+  "順接: 以上より": {
+    "prefix": "jun_以上より",
+    "body": "以上より，$0",
+    "description": "順接"
+  },
+  "添加: また": {
+    "prefix": "tsui_また",
+    "body": "また，$0",
+    "description": "添加"
+  },
+  "添加: さらに": {
+    "prefix": "tsui_さらに",
+    "body": "さらに，$0",
+    "description": "添加"
+  },
+  "添加: 加えて": {
+    "prefix": "tsui_加えて",
+    "body": "加えて，$0",
+    "description": "添加"
+  },
+  "添加: なお": {
+    "prefix": "tsui_なお",
+    "body": "なお，$0",
+    "description": "添加"
+  },
+  "例示: 例えば": {
+    "prefix": "rei_例えば",
+    "body": "例えば，$0",
+    "description": "例示"
+  },
+  "例示: 具体的には": {
+    "prefix": "rei_具体的には",
+    "body": "具体的には，$0",
+    "description": "例示"
+  },
+  "言い換え: すなわち": {
+    "prefix": "ii_すなわち",
+    "body": "すなわち，$0",
+    "description": "言い換え"
+  },
+  "言い換え: つまり": {
+    "prefix": "ii_つまり",
+    "body": "つまり，$0",
+    "description": "言い換え"
+  },
+  "言い換え: 言い換えると": {
+    "prefix": "ii_言い換えると",
+    "body": "言い換えると，$0",
+    "description": "言い換え"
+  },
+  "条件・場面: このとき": {
+    "prefix": "kono_このとき",
+    "body": "このとき，$0",
+    "description": "条件・場面"
+  },
+  "条件・場面: この場合": {
+    "prefix": "kono_この場合",
+    "body": "この場合，$0",
+    "description": "条件・場面"
+  },
+  "条件・場面: ここで": {
+    "prefix": "kono_ここで",
+    "body": "ここで，$0",
+    "description": "条件・場面"
+  },
+  "条件・場面: その際": {
+    "prefix": "kono_その際",
+    "body": "その際，$0",
+    "description": "条件・場面"
+  },
+  "指示語: この": {
+    "prefix": "shiji_この",
+    "body": "この${1:名詞}$0",
+    "description": "指示語"
+  },
+  "指示語: その": {
+    "prefix": "shiji_その",
+    "body": "その${1:名詞}$0",
+    "description": "指示語"
+  },
+  "指示語: これらの": {
+    "prefix": "shiji_これらの",
+    "body": "これらの${1:名詞}$0",
+    "description": "指示語"
+  },
+  "指示語: それらの": {
+    "prefix": "shiji_それらの",
+    "body": "それらの${1:名詞}$0",
+    "description": "指示語"
+  },
+  "指示語: 上記の": {
+    "prefix": "shiji_上記の",
+    "body": "上記の${1:名詞}$0",
+    "description": "指示語"
+  },
+  "指示語: 前述の": {
+    "prefix": "shiji_前述の",
+    "body": "前述の${1:名詞}$0",
+    "description": "指示語"
+  },
+  "指示語: 当該": {
+    "prefix": "shiji_当該",
+    "body": "当該${1:名詞}$0",
+    "description": "指示語"
+  },
+  "指示語: 本": {
+    "prefix": "shiji_本",
+    "body": "本${1:名詞}$0",
+    "description": "指示語"
+  }
+}
