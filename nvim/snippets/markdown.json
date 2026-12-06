@@ -1,0 +1,13 @@
+{
+  "画像: サイズ指定・キャプション付き": {
+    "prefix": "img",
+    "body": [
+      "<figure>",
+      "  <img src=\"${1:./images/sample.png}\" alt=\"${2:代替テキスト}\" width=\"${3:300}\">",
+      "  <figcaption>${4:図1: キャプション}</figcaption>",
+      "</figure>",
+      "$0"
+    ],
+    "description": "figure と figcaption でサイズ指定・キャプション付きの画像を挿入"
+  }
+}

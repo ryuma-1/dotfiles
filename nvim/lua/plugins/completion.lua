@@ -8,9 +8,10 @@ return {
             vim.g.vsnip_snippet_dir = vim.fn.stdpath('config') .. '/snippets'
             -- 日本語文章用スニペット (snippets/ja_writing.json) を markdown/tex で共有する．
             -- vsnip 既定の typescriptreact 等の設定を消さないよう，取り出して追記する
+            -- nvim 版 vsnip ではこの値が filetype 自体を置き換えるため，元の filetype も列挙する
             local fts = vim.g.vsnip_filetypes
-            fts.markdown = { 'ja_writing' }
-            fts.tex = { 'ja_writing' }
+            fts.markdown = { 'markdown', 'ja_writing' }
+            fts.tex = { 'tex', 'ja_writing' }
             vim.g.vsnip_filetypes = fts
 
             -- Option+l でスニペットの展開 or 前方ジャンプ (VSCode: editor.action.insertSnippet 相当)
