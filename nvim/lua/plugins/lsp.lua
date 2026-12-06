@@ -89,6 +89,58 @@ return {
             focus = true,
         },
     },
+    -- 文章校正 (textlint)．ルールは ~/.textlintrc.json か各プロジェクトの .textlintrc で決める
+    {
+        'mfussenegger/nvim-lint',
+        ft = { 'markdown', 'tex' },
+        config = function()
+            local lint = require('lint')
+            -- nvim-lint ships no textlint definition
+            lint.linters.textlint = {
+                cmd = 'textlint',
+                stdin = true,
+                args = {
+                    -- textlint only looks for a config in its cwd, so pass the nearest project one or fall back to ~/.textlintrc.json
+                    '--config', function()
+                        return vim.fs.find(function(name) return name:match('^%.textlintrc') ~= nil end,
+                                { upward = true, path = vim.fs.dirname(vim.api.nvim_buf_get_name(0)) })[1]
+                            or vim.fn.expand('~/.textlintrc.json')
+                    end,
+                    '--format', 'json', '--stdin', '--stdin-filename', function() return vim.api.nvim_buf_get_name(0) end,
+                },
+                ignore_exitcode = true, -- exits 1 whenever it finds a problem
+                parser = function(output, bufnr)
+                    local ok, results = pcall(vim.json.decode, output)
+                    if not ok or not results[1] then return {} end
+                    -- textlint columns count UTF-16 units; diagnostics need byte offsets or Japanese text is misplaced
+                    local function byte_col(pos)
+                        local line = vim.api.nvim_buf_get_lines(bufnr, pos.line - 1, pos.line, false)[1] or ''
+                        local ok_idx, idx = pcall(vim.str_byteindex, line, 'utf-16', pos.column - 1, false)
+                        return ok_idx and idx or 0
+                    end
+                    return vim.tbl_map(function(m)
+                        local s, e = m.loc.start, m.loc['end']
+                        return {
+                            lnum = s.line - 1, col = byte_col(s),
+                            end_lnum = e.line - 1, end_col = byte_col(e),
+                            message = m.message, code = m.ruleId, source = 'textlint',
+                            severity = m.severity == 2 and vim.diagnostic.severity.ERROR or vim.diagnostic.severity.WARN,
+                        }
+                    end, results[1].messages)
+                end,
+            }
+            lint.linters_by_ft = { markdown = { 'textlint' }, tex = { 'textlint' } }
+            vim.api.nvim_create_autocmd('BufWritePost', {
+                group = vim.api.nvim_create_augroup('textlint-on-save', {}),
+                pattern = { '*.md', '*.tex' },
+                callback = function()
+                    -- Without this guard every save would error on machines where textlint is not installed yet
+                    -- vim.g.textlint is flipped by <leader>ul (plugins/edit.lua)
+                    if vim.g.textlint ~= false and vim.fn.executable('textlint') == 1 then lint.try_lint() end
+                end,
+            })
+        end,
+    },
     -- LSP インストーラ (Mason)
     {
         'mason-org/mason.nvim',

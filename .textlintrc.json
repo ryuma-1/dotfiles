@@ -1,0 +1,10 @@
+{
+  "plugins": {
+    "latex2e": true
+  },
+  "rules": {
+    "preset-ja-technical-writing": {
+      "ja-no-mixed-period": { "allowPeriodMarks": ["．"] }
+    }
+  }
+}

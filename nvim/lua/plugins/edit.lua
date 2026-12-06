@@ -401,6 +401,20 @@ return {
 
                     Snacks.toggle.diagnostics():map("<leader>ud")
                     Snacks.toggle.inlay_hints():map("<leader>uh")
+                    Snacks.toggle.new({
+                        name = "Textlint",
+                        get = function() return vim.g.textlint ~= false end,
+                        set = function(state)
+                            vim.g.textlint = state
+                            local lint = require("lint")
+                            if state then
+                                -- No linter name: only filetypes in linters_by_ft (markdown/tex) are linted
+                                if vim.fn.executable("textlint") == 1 then lint.try_lint() end
+                            else
+                                vim.diagnostic.reset(lint.get_namespace("textlint"))
+                            end
+                        end,
+                    }):map("<leader>ul")
                 end,
             })
         end,
