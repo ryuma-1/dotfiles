@@ -143,5 +143,20 @@
     "prefix": "shiji_本",
     "body": "本${1:名詞}$0",
     "description": "指示語"
+  },
+  "順接: これゆえ": {
+    "prefix": "jun_これゆえ",
+    "body": "これゆえ，$0",
+    "description": "順接"
+  },
+  "順接: このため": {
+    "prefix": "jun_このため",
+    "body": "このため，$0",
+    "description": "順接"
+  },
+  "順接: それゆえ": {
+    "prefix": "jun_それゆえ",
+    "body": "それゆえ，$0",
+    "description": "順接"
   }
 }
