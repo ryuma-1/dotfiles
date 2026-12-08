@@ -370,3 +370,20 @@ eval "$(zoxide init zsh)"
 
 # Unity CLI
 . "/Users/ryuma/.unity/env"
+
+# lsi [dir]: list files with inline image thumbnails sized so all fit on one screen (WezTerm)
+lsi() {
+  local f h
+  local -a files imgs
+  files=("${1:-.}"/*(N))
+  for f in $files; [[ ${f:l} == *.(png|jpg|jpeg|gif|bmp|webp) ]] && imgs+=($f)
+  # each image takes a name line + h rows; others take 1 line; keep 1 line for the prompt
+  (( ${#imgs} )) && h=$(( (LINES - ${#files} - 1) / ${#imgs} ))
+  (( h > 4 )) && h=4
+  (( h < 1 )) && h=1
+  for f in $files; do
+    print -r -- "${f:t}"
+    (( ${imgs[(Ie)$f]} )) && wezterm imgcat --width $(( h * 2 )) --height $h "$f"  # same square-ish box for every image
+  done
+  return 0
+}

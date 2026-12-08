@@ -159,8 +159,8 @@ return {
         dependencies = { 'mason-org/mason.nvim', 'neovim/nvim-lspconfig' },
         lazy = false,
         opts = {
-            -- Install these automatically so a fresh environment gets TS/JS, Go, Ruby, Python, Shell, LaTeX, HTML and CSS support
-            ensure_installed = { "ts_ls", "gopls", "ruby_lsp", "pyright", "bashls", "texlab", "html", "cssls" },
+            -- Install these automatically so a fresh environment gets TS/JS, Go, Ruby, Python, Shell, LaTeX, HTML, CSS and JSON support
+            ensure_installed = { "ts_ls", "gopls", "ruby_lsp", "pyright", "bashls", "texlab", "html", "cssls", "jsonls" },
             automatic_enable = { exclude = { "rust_analyzer" } },
         },
     },
