@@ -19,6 +19,42 @@ return {
                 -- 採番は autolist.nvim に任せ，表示はテキストの番号をそのまま使う．
                 ordered_icons = function(ctx) return vim.trim(ctx.value) end,
             },
+            -- 複数行の $$ ブロックは展開結果が上に足されるだけで元の数式が残るため，
+            -- 描画中 (Normal) は元の行を隠し，描画解除時 (Insert) に戻す．
+            -- 隠した行に付いた展開結果 (virt_lines) も一緒に消えるので，ブロック直後の行へ付け替える
+            on = {
+                render = function(ctx)
+                    local ns = vim.api.nvim_create_namespace('render_markdown_latex_hide')
+                    local rm_ns = vim.api.nvim_create_namespace('render-markdown.nvim')
+                    vim.api.nvim_buf_clear_namespace(ctx.buf, ns, 0, -1)
+                    local parser = vim.treesitter.get_parser(ctx.buf, 'markdown', { error = false })
+                    if not parser then return end
+                    local last = vim.api.nvim_buf_line_count(ctx.buf) - 1
+                    parser:for_each_tree(function(tree, ltree)
+                        if ltree:lang() ~= 'latex' then return end
+                        local s, _, e = tree:root():range()
+                        if s == e then return end
+                        local marks = vim.api.nvim_buf_get_extmarks(ctx.buf, rm_ns, { s, 0 }, { s, -1 }, { details = true })
+                        for _, m in ipairs(marks) do
+                            if m[4].virt_lines then
+                                -- 最終行のブロックは直後の行が無いので直前の行の下に付ける
+                                local row, above = e + 1, true
+                                if row > last then row, above = s - 1, false end
+                                if row >= 0 then
+                                    vim.api.nvim_buf_set_extmark(ctx.buf, ns, row, 0,
+                                        { virt_lines = m[4].virt_lines, virt_lines_above = above })
+                                end
+                            end
+                        end
+                        for row = s, e do
+                            vim.api.nvim_buf_set_extmark(ctx.buf, ns, row, 0, { conceal_lines = '' })
+                        end
+                    end)
+                end,
+                clear = function(ctx)
+                    vim.api.nvim_buf_clear_namespace(ctx.buf, vim.api.nvim_create_namespace('render_markdown_latex_hide'), 0, -1)
+                end,
+            },
             overrides = {
                 buftype = {
                     -- Lspsaga hover (gh) is a nofile markdown buffer whose content is mostly a code block,
@@ -49,7 +85,14 @@ return {
         lazy = false,
         -- vim.g は読み込み前に設定する必要があるため，config ではなく init を使う
         init = function()
-            vim.g.vimtex_view_method = vim.fn.has('wsl') == 1 and 'wsl-open' or 'zathura'
+            if vim.fn.has('wsl') == 1 then
+                vim.g.vimtex_view_method = 'wsl-open'
+            else
+                -- WezTerm の右ペインに tdf で表示する (tdf は PDF 更新を自動で再読込する)
+                vim.g.vimtex_view_method = 'general'
+                vim.g.vimtex_view_general_viewer = 'wezterm'
+                vim.g.vimtex_view_general_options = 'cli split-pane --right --percent 50 -- tdf @pdf'
+            end
             vim.g.vimtex_compiler_method = 'generic'
             vim.g.vimtex_compiler_generic = { command = 'make all' }
             vim.g.vimtex_syntax_enabled = 0
