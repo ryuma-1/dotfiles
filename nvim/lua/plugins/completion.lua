@@ -60,6 +60,8 @@ return {
 
             cmp.setup({
                 snippet = { expand = function(args) vim.fn['vsnip#anonymous'](args.body) end },
+                -- 入力中に自動で開かず，;; (下記) などで明示的に呼んだときだけ候補を出す
+                completion = { autocomplete = false },
                 window = { completion = cmp.config.window.bordered(), documentation = cmp.config.window.bordered() },
                 mapping = cmp.mapping.preset.insert({
                     -- <Tab>/<S-Tab> はインデント調整専用とし，補完候補の選択や

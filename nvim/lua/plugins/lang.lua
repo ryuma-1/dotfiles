@@ -13,6 +13,8 @@ return {
         ft = { "markdown", "Avante" },
         opts = {
             file_types = { "markdown", "Avante" },
+            -- カーソル行も生テキストに戻さず描画したままにする
+            anti_conceal = { enabled = false },
             bullet = {
                 -- 既定では "1." の項目を treesitter 上の兄弟順で再採番するため，
                 -- 空行で区切ったリストが連番扱いされ Insert モード (生テキスト) と番号がずれる．
