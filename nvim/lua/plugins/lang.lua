@@ -13,6 +13,10 @@ return {
         ft = { "markdown", "Avante" },
         opts = {
             file_types = { "markdown", "Avante" },
+            -- The default falls back to registering an nvim-cmp source, whose require loads cmp and all its
+            -- dependencies (~30ms) on opening a markdown file, though that source is not in cmp's sources.
+            -- coq is not installed, so selecting it registers nothing
+            completions = { coq = { enabled = true } },
             -- カーソル行も生テキストに戻さず描画したままにする
             anti_conceal = { enabled = false },
             bullet = {
@@ -97,7 +101,6 @@ return {
             end
             vim.g.vimtex_compiler_method = 'generic'
             vim.g.vimtex_compiler_generic = { command = 'make all' }
-            vim.g.vimtex_syntax_enabled = 0
             -- warning のみのときは quickfix を自動で開かない (error 時は開く)
             vim.g.vimtex_quickfix_open_on_warning = 0
             -- 引用が無い文書で BibTeX (.blg) が出す無害なエラーを無視する

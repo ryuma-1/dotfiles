@@ -187,9 +187,9 @@ return {
                     inactive_winbar = my_inactive_winbar,
                 })
             end
-            setup_lualine()
             -- The theme depends on the colorscheme and on :BlackBgToggle (which reloads the colorscheme),
-            -- so lualine is set up again whenever the colorscheme is loaded
+            -- so lualine is set up whenever the colorscheme is loaded. No setup here: init.lua always
+            -- applies a colorscheme after lazy.nvim, which would only repeat it
             vim.api.nvim_create_autocmd('ColorScheme', {
                 group = vim.api.nvim_create_augroup('LualineBlackBg', { clear = true }),
                 callback = setup_lualine,

@@ -361,7 +361,9 @@ return {
             input = { enabled = true },
             picker = { enabled = true },
             notifier = { enabled = true },
-            quickfile = { enabled = true },
+            -- Off: to draw the file early it starts treesitter synchronously, and compiling the highlight
+            -- query then blocks startup (~250ms for typescript); plugins/treesitter.lua defers it instead
+            quickfile = { enabled = false },
             scope = { enabled = true },
             scroll = { enabled = false },
             statuscolumn = { enabled = true },

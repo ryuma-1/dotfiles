@@ -92,7 +92,9 @@ return {
     -- 文章校正 (textlint)．ルールは ~/.textlintrc.json か各プロジェクトの .textlintrc で決める
     {
         'mfussenegger/nvim-lint',
-        ft = { 'markdown', 'tex' },
+        -- Only lints on save. Loading on ft made lazy.nvim fire FileType again, re-sourcing vimtex's
+        -- syntax (~15ms) when a .tex file is opened; lazy.nvim replays this event into the autocmd below
+        event = { 'BufWritePost *.md', 'BufWritePost *.tex' },
         config = function()
             local lint = require('lint')
             -- nvim-lint ships no textlint definition
@@ -144,7 +146,7 @@ return {
     -- LSP インストーラ (Mason)
     {
         'mason-org/mason.nvim',
-        lazy = false,
+        cmd = { 'Mason', 'MasonInstall', 'MasonUninstall', 'MasonUpdate', 'MasonLog' },
         opts = {
             ui = { border = 'single' },
             -- roslyn は公式 registry に無いため，Crashdummyy の registry を追加して Mason から見つけられるようにする
@@ -157,7 +159,9 @@ return {
     {
         'mason-org/mason-lspconfig.nvim',
         dependencies = { 'mason-org/mason.nvim', 'neovim/nvim-lspconfig' },
-        lazy = false,
+        -- Reading the Mason registry for ensure_installed / automatic_enable costs ~20ms, so it is kept
+        -- off the startup path; vim.lsp.enable() still attaches to the buffers that are already open
+        event = 'VeryLazy',
         opts = {
             -- Install these automatically so a fresh environment gets TS/JS, Go, Ruby, Python, Shell, LaTeX, HTML, CSS and JSON support
             ensure_installed = { "ts_ls", "gopls", "ruby_lsp", "pyright", "bashls", "texlab", "html", "cssls", "jsonls" },
@@ -298,6 +302,8 @@ return {
     {
         "seblyng/roslyn.nvim",
         ft = { "cs" },
+        -- mason is no longer loaded at startup, and the roslyn server is found on mason's bin dir
+        dependencies = { 'mason-org/mason.nvim' },
         config = function()
             -- 1. ファイル同期プラグイン（filewatch）のセットアップ
             local ok, filewatch = pcall(require, "roslyn-filewatch")
@@ -324,7 +330,7 @@ return {
         end,
     },
     -- 進捗表示
-    { 'j-hui/fidget.nvim', lazy = false, opts = {} },
+    { 'j-hui/fidget.nvim', event = 'LspAttach', opts = {} },
     -- Lua 開発支援 (lazydev)
     {
         "folke/lazydev.nvim",

@@ -4,9 +4,6 @@ return {
         'nvim-treesitter/nvim-treesitter',
         lazy = false,
         build = ':TSUpdate',
-        -- Load mason.nvim first so its bin dir is already on PATH when the
-        -- tree-sitter CLI is looked up below.
-        dependencies = { 'mason-org/mason.nvim' },
         config = function()
             ---Parsers to install automatically.
             ---Kept minimal on purpose; only the languages needed for TS/JS, Go, Rust, Ruby, Python, Shell, LaTeX, HTML, CSS and JSON.
@@ -87,11 +84,28 @@ return {
                 end))
             end
 
-            ensure_cli_and_parsers()
+            -- Deferred off the startup path: it pulls in mason, and the CLI lookup needs
+            -- mason's bin dir on PATH, which mason adds only once it is loaded
+            vim.api.nvim_create_autocmd('User', {
+                pattern = 'VeryLazy',
+                once = true,
+                callback = function()
+                    pcall(require, 'mason')
+                    ensure_cli_and_parsers()
+                end,
+            })
 
             vim.api.nvim_create_autocmd("FileType", {
                 group = vim.api.nvim_create_augroup("vim-treesitter-start", {}),
-                callback = function() pcall(vim.treesitter.start) end,
+                callback = function(args)
+                    -- vimtex's regex syntax is used instead: the latex highlight query takes ~350ms to compile
+                    if args.match == 'tex' then return end
+                    -- Compiling a highlight query blocks for up to ~250ms (typescript), so the first screen
+                    -- is drawn before it and the highlights follow
+                    vim.schedule(function()
+                        if vim.api.nvim_buf_is_valid(args.buf) then pcall(vim.treesitter.start, args.buf) end
+                    end)
+                end,
             })
         end
     },
