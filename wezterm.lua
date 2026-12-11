@@ -37,6 +37,9 @@ scheme.brights[8] = '#ffffff' -- bright white
 config.color_schemes = { ['GitHub Dark Pure'] = scheme }
 config.color_scheme = 'GitHub Dark Pure'
 
+-- 上下の余白をなくす (左右は既定値のまま)
+config.window_padding = { left = '1cell', right = '1cell', top = 0, bottom = 0 }
+
 -- ========================================
 -- キーバインド
 -- ========================================
