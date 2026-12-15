@@ -91,14 +91,7 @@ return {
         lazy = false,
         -- vim.g は読み込み前に設定する必要があるため，config ではなく init を使う
         init = function()
-            if vim.fn.has('wsl') == 1 then
-                vim.g.vimtex_view_method = 'wsl-open'
-            else
-                -- WezTerm の右ペインに tdf で表示する (tdf は PDF 更新を自動で再読込する)
-                vim.g.vimtex_view_method = 'general'
-                vim.g.vimtex_view_general_viewer = 'wezterm'
-                vim.g.vimtex_view_general_options = 'cli split-pane --right --percent 50 -- tdf @pdf'
-            end
+            vim.g.vimtex_view_method = vim.fn.has('wsl') == 1 and 'wsl-open' or 'zathura'
             vim.g.vimtex_compiler_method = 'generic'
             vim.g.vimtex_compiler_generic = { command = 'make all' }
             -- warning のみのときは quickfix を自動で開かない (error 時は開く)

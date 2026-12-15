@@ -11,6 +11,8 @@ pcall(function() require('which-key').add({ { '<leader>m', group = 'markdown', b
 -- (Vim 標準の formatoptions/comments では記号のみで [ ] チェックボックスや
 --  番号付きリストの採番まで再現できないため，専用プラグインに委譲する)
 vim.keymap.set('i', '<CR>', '<CR><cmd>AutolistNewBullet<CR>', { buffer = true })
+-- ノーマルモードの <CR> (カーソル位置で改行，keymaps.lua) も o と同様に記号を継続する
+vim.keymap.set('n', '<CR>', 'i<CR><cmd>AutolistNewBullet<CR><ESC>', { buffer = true, silent = true })
 vim.keymap.set('n', 'o', 'o<cmd>AutolistNewBullet<CR>', { buffer = true })
 vim.keymap.set('n', 'O', 'O<cmd>AutolistNewBulletBefore<CR>', { buffer = true })
 -- <C-r> は Vim 標準の redo と衝突し Markdown で redo できなくなるため使わず，

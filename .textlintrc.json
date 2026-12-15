@@ -4,7 +4,8 @@
   },
   "rules": {
     "preset-ja-technical-writing": {
-      "ja-no-mixed-period": { "allowPeriodMarks": ["．"] }
+      "ja-no-mixed-period": { "allowPeriodMarks": ["．"] },
+      "sentence-length": false
     }
   }
 }
