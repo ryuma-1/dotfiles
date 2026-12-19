@@ -37,6 +37,14 @@ scheme.brights[8] = '#ffffff' -- bright white
 config.color_schemes = { ['GitHub Dark Pure'] = scheme }
 config.color_scheme = 'GitHub Dark Pure'
 
+-- 背景と文字の白黒を入れ替えたスキーム (Leader + b で切り替える)
+local inverted = wezterm.color.get_builtin_schemes()['GitHub Dark']
+inverted.background, inverted.foreground = scheme.foreground, scheme.background
+inverted.cursor_bg, inverted.cursor_fg = scheme.cursor_fg, scheme.cursor_bg
+inverted.ansi[1], inverted.ansi[8] = scheme.ansi[8], scheme.ansi[1]
+inverted.brights[1], inverted.brights[8] = scheme.brights[8], scheme.brights[1]
+config.color_schemes['GitHub Dark Pure Inverted'] = inverted
+
 -- 下の余白をなくす (他は既定値のまま)
 config.window_padding = { left = '1cell', right = '1cell', top = '0.5cell', bottom = 0 }
 
@@ -171,6 +179,21 @@ config.keys = {
     key = '/',
     mods = 'LEADER',
     action = wezterm.action.Search { CaseInSensitiveString = '' },
+  },
+
+  -- ----------------------------------------
+  -- 背景の白黒を入れ替える (もう一度押すと元に戻す．ウィンドウ単位)
+  -- Ctrl+Space + b
+  -- ----------------------------------------
+
+  {
+    key = 'b',
+    mods = 'LEADER',
+    action = wezterm.action_callback(function(window, _)
+      local overrides = window:get_config_overrides() or {}
+      overrides.color_scheme = not overrides.color_scheme and 'GitHub Dark Pure Inverted' or nil
+      window:set_config_overrides(overrides)
+    end),
   },
 
   -- ----------------------------------------
@@ -431,7 +454,7 @@ config.key_tables = { copy_mode = copy_mode, leader_lock = leader_lock, move_tab
 -- (config.keys の LEADER キーを変えたらここも更新する)
 -- ========================================
 
-local leader_hint = ' hjkl:pane  H/L:tab  m:move tab  s/v:split  z:zoom  q:select  /:search  w/W:close  c:copy  u:scroll  t:tab  n:win  o:nvim  e:quit '
+local leader_hint = ' hjkl:pane  H/L:tab  m:move tab  s/v:split  z:zoom  q:select  /:search  b:invert  w/W:close  c:copy  u:scroll  t:tab  n:win  o:nvim  e:quit '
 
 wezterm.on('update-status', function(window, _)
   if window:active_key_table() == 'move_tab' then
