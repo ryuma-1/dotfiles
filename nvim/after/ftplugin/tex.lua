@@ -41,7 +41,7 @@ for lhs, spec in pairs({
   v = { 'VimtexView', 'View PDF' },
   e = { 'VimtexErrors', 'Show Errors' },
   k = { 'VimtexStop', 'Stop Compile' },
-  t = { 'VimtexTocToggle', 'Toggle TOC' },
+  t = { 'VimtexTocOpen', 'Open TOC' },
   x = { 'VimtexClean', 'Clean Aux Files' },
 }) do
   vim.keymap.set('n', '<leader>m' .. lhs, '<cmd>' .. spec[1] .. '<CR>',
