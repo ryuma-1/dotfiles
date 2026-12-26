@@ -25,7 +25,7 @@ if wezterm.target_triple:find('linux') then
   -- 既定の Windows 風ボタンではなく GNOME (Ubuntu) 風の丸いボタンにする
   config.integrated_title_button_style = 'Gnome'
 else
-  config.window_decorations = 'TITLE | RESIZE'
+  config.window_decorations = 'INTEGRATED_BUTTONS | RESIZE'
 end
 
 -- 白系の文字を完全な白 (#ffffff) にするため組み込みスキームを上書きする
