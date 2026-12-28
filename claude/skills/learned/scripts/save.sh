@@ -29,13 +29,12 @@ if (( $(printf '%s' "$name" | wc -c) > 240 )); then
   exit 1
 fi
 
-repo="$(basename "$(git rev-parse --show-toplevel 2>/dev/null || pwd)")"
 mkdir -p "$vault/learned"
 file="$vault/learned/$name.md"
 i=2
 while [[ -e "$file" ]]; do file="$vault/learned/$name $i.md"; i=$((i + 1)); done
 
 set -o noclobber
-printf -- '---\ndate: %s\nrepo: "%s"\n---\n\n%s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$repo" "$body" > "$file"
+printf -- '---\ndate: %s\n---\n\n%s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$body" > "$file"
 
 echo "$file"
