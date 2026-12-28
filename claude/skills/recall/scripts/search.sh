@@ -21,7 +21,7 @@ fi
 TERMS="$(printf '%s\n' "$@")" awk '
   function flush_entry(  i, head) {
     if (title == "") return
-    head = date " " repo " — " title
+    head = date " — " title
     if (list) print head
     else for (i = 1; i <= n; i++)
       if (terms[i] != "" && index(tolower(head body), tolower(terms[i]))) { print "## " head body; break }
@@ -30,12 +30,11 @@ TERMS="$(printf '%s\n' "$@")" awk '
   FNR == 1 {
     flush_entry()
     title = FILENAME; sub(/.*\//, "", title); sub(/\.md$/, "", title)
-    date = "日付なし"; repo = "-"; body = ""; meta = ($0 == "---")
+    date = "日付なし"; body = ""; meta = ($0 == "---")
     if (meta) next
   }
   meta && $0 == "---" { meta = 0; next }
   meta && /^date: / { date = substr($0, 7, 16); sub(/T/, " ", date); next }
-  meta && /^repo: / { repo = substr($0, 7); gsub(/"/, "", repo); next }
   meta { next }
   { body = body "\037" $0 }
   END { flush_entry() }
